@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARICK MD</title>
+</head>
+<body style="background:black;color:white;text-align:center;font-family:sans-serif;margin:0;padding:20px">
+
+<h1 style="color:red;font-size:40px;margin-bottom:5px">TARICK MD</h1>
+<p style="color:#aaa;margin-top:0">THE ULTIMATE WHATSAPP BOT</p>
+
+<img src="IMG-20261207-WA8895.jpg" style="width:250px;height:250px;border-radius:50%;border:4px solid red;object-fit:cover;box-shadow:0 0 30px red">
+
+<br><br>
+
+<audio controls autoplay loop style="width:90%;max-width:400px">
+<source src="AUD-20261108-WA0135(2).m4a" type="audio/mp4">
+</audio>
+<p style="color:#888;font-size:12px">Kama wimbo hauchezwi, bonyeza Play ▶️</p>
+
+<br>
+
+<p style="font-size:18px">PAIR SITE - Weka Namba</p>
+<input id="num" placeholder="255785558534" style="padding:14px;width:85%;max-width:350px;border-radius:12px;border:1px solid #333;background:#111;color:white;text-align:center;font-size:16px">
+<br><br>
+<button onclick="getCode()" style="padding:14px 40px;background:red;color:white;border:none;border-radius:12px;font-size:16px;font-weight:bold">PATA CODE</button>
+
+<p id="codeBox" style="font-size:28px;color:#00ff00;letter-spacing:5px;font-weight:bold"></p>
+
+<script>
+async function getCode(){
+  let num = document.getElementById('num').value;
+  if(!num) return alert('Weka namba kwanza!');
+  document.getElementById('codeBox').innerText = 'Tafadhali subiri...';
+  let r = await fetch('/pair?num=' + num);
+  let d = await r.json();
+  if(d.code) document.getElementById('codeBox').innerText = d.code;
+  else document.getElementById('codeBox').innerText = d.error || 'Imeshindikana';
+}
+</script>
+
+<br><br>
+<p style="color:#555;font-size:12px">© 2026 TARICK MD - POWERED BY TARICK</p>
+
+</body>
+</html>
