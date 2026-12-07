@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARICK MD - PAIR</title>
+<style>
+body{background:#000;color:#fff;text-align:center;font-family:Arial;padding:20px}
+.dp{width:250px;height:250px;border-radius:50%;border:4px solid red;object-fit:cover;box-shadow:0 0 30px red}
+h1{color:red;font-size:32px;text-shadow:0 0 15px red}
+input{padding:12px;width:80%;border-radius:10px;border:2px solid red;background:#111;color:#fff;font-size:18px;text-align:center}
+button{padding:12px 25px;background:red;color:#fff;border:none;border-radius:10px;font-size:18px;margin-top:10px;font-weight:bold}
+.box{background:#111;padding:20px;border-radius:15px;border:1px solid red;margin-top:20px}
+audio{margin-top:15px;width:90%}
+</style>
+</head>
+<body>
+
+<img src="dp.jpg" class="dp">
+<h1>🔥 TARICK MD 🔥</h1>
+<p>PAIR SITE - PATA SESSION ID</p>
+
+<audio controls autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<p>🎵 TARICK MD MUSIC 🎵</p>
+
+<div class="box">
+<input id="num" placeholder="255785558534">
+<br>
+<button onclick="getCode()">PATA CODE</button>
+<p id="result"></p>
+</div>
+
+<script>
+async function getCode(){
+let n=document.getElementById('num').value;
+let r=document.getElementById('result');
+r.innerText="Tafadhali subiri...";
+let res=await fetch('/pair?number='+n);
+let data=await res.json();
+r.innerText=data.code ? "CODE YAKO: "+data.code : "Hitilafu: "+JSON.stringify(data);
+}
+</script>
+</body>
+</html>
