@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><title>TARICK MD - Pair</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#0a0a0a;color:#fff;font-family:sans-serif;text-align:center;padding:30px}
+.box{background:#1a1a1a;padding:25px;border-radius:20px;max-width:400px;margin:auto;border:2px solid #a100f2}
+input{padding:15px;width:90%;border-radius:10px;border:none;font-size:18px;text-align:center}
+button{padding:15px 30px;background:#a100f2;color:#fff;border:none;border-radius:10px;font-size:18px;margin-top:15px;cursor:pointer}
+#code{font-size:35px;letter-spacing:5px;color:#00ff88;margin:20px}
+#session{word-break:break-all;background:#000;padding:15px;border-radius:10px;font-size:12px}
+</style></head>
+<body>
+<h1>🔥 TARICK MD 🔥</h1>
+<p>Link WhatsApp Yako Kupata Session ID</p>
+<div class="box">
+<input id="num" placeholder="255785558534">
+<button onclick="getCode()">PATA CODE</button>
+<div id="code"></div>
+<p style="font-size:13px">Weka code kwenye WhatsApp > Linked Devices > Link with phone number</p>
+<div id="session"></div>
+<button onclick="copyS()" id="copyBtn" style="display:none">COPY SESSION ID</button>
+</div>
+<script>
+async function getCode(){
+  let n=document.getElementById('num').value;
+  let r=await fetch('/code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:n})});
+  let d=await r.json();
+  document.getElementById('code').innerText=d.code||d.error;
+  check();
+}
+async function check(){
+  let i=setInterval(async()=>{
+    let r=await fetch('/session'); let d=await r.json();
+    if(d.session){ document.getElementById('session').innerText=d.session; document.getElementById('copyBtn').style.display='block'; clearInterval(i); }
+  },3000);
+}
+function copyS(){ navigator.clipboard.writeText(document.getElementById('session').innerText); alert('Copied!'); }
+</script></body></html>
